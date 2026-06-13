@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nossa História ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    overflow-x:hidden;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#000,#2d0b52,#d9d9d9);
+}
+
+/* estrelas */
+.stars{
+    position:fixed;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+}
+
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    animation:twinkle 3s infinite;
+}
+
+@keyframes twinkle{
+    0%,100%{opacity:.2;}
+    50%{opacity:1;}
+}
+
+/* blur */
+body.blur-active .container{
+    filter:blur(6px);
+    transition:.4s;
+}
+
+.container{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    text-align:center;
+}
+
+/* botão */
+.openBtn{
+    padding:18px 35px;
+    border:none;
+    border-radius:40px;
+    background:white;
+    color:#2d0b52;
+    font-size:1.2rem;
+    cursor:pointer;
+    transition:opacity 0.6s ease, transform 0.6s ease;
+}
+
+.openBtn:hover{
+    transform:scale(1.05);
+}
+
+.openBtn.hidden{
+    opacity:0;
+    transform:translateY(-20px);
+    pointer-events:none;
+}
+
+.counter{
+    color:white;
+    margin-top:20px;
+}
+
+/* envelope */
+.envelope{
+    display:none;
+    position:relative;
+    width:340px;
+    height:220px;
+    margin-top:30px;
+    cursor:pointer;
+}
+
+.envelope-body{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:#f5f5f5;
+    border-radius:8px;
+}
+
+.envelope-top{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:#ececec;
+    clip-path:polygon(0 0,50% 60%,100% 0);
+    transform-origin:top;
+    transition:1s;
+}
+
+.envelope.open .envelope-top{
+    transform:rotateX(180deg);
+}
+
+/* carta */
+.letter{
+    position:fixed;
+    top:50%;
+    left:50%;
+    width:90%;
+    max-width:850px;
+    height:80vh;
+    overflow:auto;
+    background:#fffdf6;
+    padding:40px;
+    border-radius:20px;
+    z-index:999;
+
+    display:none;
+    opacity:0;
+}
+
+/* entrada */
+@keyframes letterIn{
+    0%{
+        opacity:0;
+        transform:translate(-50%,-40%) scale(0.6) rotateX(20deg);
+        filter:blur(10px);
+    }
+    100%{
+        opacity:1;
+        transform:translate(-50%,-50%) scale(1);
+        filter:blur(0);
+    }
+}
+
+/* saída */
+@keyframes letterOut{
+    0%{
+        opacity:1;
+        transform:translate(-50%,-50%) scale(1);
+    }
+    100%{
+        opacity:0;
+        transform:translate(-50%,-60%) scale(0.7);
+    }
+}
+
+.letter.show{
+    display:block;
+    animation:letterIn .7s ease forwards;
+}
+
+.letter.hide{
+    animation:letterOut .5s ease forwards;
+}
+
+.letter h1{
+    font-family:'Cormorant Garamond',serif;
+    text-align:center;
+    margin-bottom:25px;
+    color:#2d0b52;
+    font-size:3rem;
+}
+
+/* máquina de escrever */
+.typewriter{
+    overflow:hidden;
+    white-space:nowrap;
+    border-right:2px solid #2d0b52;
+    width:0;
+    animation:typing 2s steps(30,end) forwards;
+}
+
+@keyframes typing{
+    from{width:0;}
+    to{width:100%;}
+}
+
+.letter p{
+    margin-bottom:18px;
+    line-height:1.9;
+    color:#333;
+}
+
+.closeBtn{
+    margin-top:20px;
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    background:#2d0b52;
+    color:white;
+    cursor:pointer;
+}
+
+/* partículas */
+.particle{
+    position:fixed;
+    width:6px;
+    height:6px;
+    background:rgba(255,255,255,0.9);
+    border-radius:50%;
+    pointer-events:none;
+    box-shadow:0 0 10px white;
+    animation:floatParticle 3s linear forwards;
+}
+
+@keyframes floatParticle{
+    0%{transform:translateY(0);opacity:1;}
+    100%{transform:translateY(-200px);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="container">
+
+<button class="openBtn" onclick="resetLetter()">
+Clique para abrir a nossa história ❤️
+</button>
+
+<div class="counter" id="counter"></div>
+
+<div class="envelope" id="envelope" onclick="toggleLetter()">
+    <div class="envelope-body"></div>
+    <div class="envelope-top"></div>
+</div>
+
+</div>
+
+<div class="letter" id="letter">
+
+<h1 class="typewriter">Para Meu Amor 💜💜</h1>
+
+<p>
+Eu não sei exatamente quando você virou uma parte tão importante da minha vida, mas sei que isso aconteceu de forma natural, como se já fosse pra ser assim desde sempre.
+</p>
+
+<p>
+Você não foi só alguém que apareceu. Você ficou. E isso muda tudo, porque ficar exige algo que pouca gente tem: presença de verdade.
+</p>
+
+<p>
+Com você, até o simples ficou diferente. O dia ficou mais leve, os pensamentos mais calmos, e tudo ganhou um tipo de sentido que eu não tinha antes.
+</p>
+
+<p>
+Eu não vejo você como passageira na minha vida. Eu vejo como alguém que marcou, e continua marcando, mesmo nos detalhes pequenos que ninguém percebe.
+</p>
+
+<p>
+Se um dia você duvidar do que representa pra mim, eu só quero que lembre disso: você não é só parte da minha história… você é uma das razões dela existir do jeito que existe hoje.
+</p>
+
+<p>
+Com carinho,<br><br>
+Andyzinhuh 💚
+</p>
+
+<button class="closeBtn" onclick="toggleLetter()">
+Fechar Carta 💌
+</button>
+
+</div>
+
+<script>
+
+/* estrelas */
+for(let i=0;i<150;i++){
+    let star=document.createElement("div");
+    star.classList.add("star");
+    star.style.left=Math.random()*100+"%";
+    star.style.top=Math.random()*100+"%";
+    document.querySelector(".stars").appendChild(star);
+}
+
+let isOpen = false;
+
+/* botão inicial */
+function resetLetter(){
+
+    const letter=document.getElementById("letter");
+    const envelope=document.getElementById("envelope");
+    const btn=document.querySelector(".openBtn");
+
+    if(isOpen){
+
+        document.body.classList.remove("blur-active");
+        envelope.classList.remove("open");
+
+        letter.classList.remove("show");
+        letter.classList.add("hide");
+
+        setTimeout(()=>{
+            letter.style.display="none";
+        },500);
+
+        isOpen=false;
+    }
+
+    envelope.style.display="block";
+    btn.classList.remove("hidden");
+}
+
+/* abrir/fechar */
+function toggleLetter(){
+
+    const letter=document.getElementById("letter");
+    const envelope=document.getElementById("envelope");
+    const title=document.querySelector(".typewriter");
+
+    if(!isOpen){
+
+        document.body.classList.add("blur-active");
+        envelope.classList.add("open");
+
+        letter.style.display="block";
+        letter.classList.remove("hide");
+        letter.classList.add("show");
+
+        spawnParticles();
+
+        title.style.animation="none";
+        void title.offsetWidth;
+        title.style.animation="typing 2s steps(30,end) forwards";
+
+        document.querySelector(".openBtn").classList.add("hidden");
+
+        isOpen=true;
+
+    } else {
+
+        document.body.classList.remove("blur-active");
+        envelope.classList.remove("open");
+
+        letter.classList.remove("show");
+        letter.classList.add("hide");
+
+        setTimeout(()=>{
+            letter.style.display="none";
+        },500);
+
+        document.querySelector(".openBtn").classList.remove("hidden");
+
+        isOpen=false;
+    }
+}
+
+/* partículas */
+function spawnParticles(){
+    for(let i=0;i<25;i++){
+        let p=document.createElement("div");
+        p.classList.add("particle");
+
+        p.style.left=Math.random()*100+"vw";
+        p.style.top=Math.random()*100+"vh";
+
+        document.body.appendChild(p);
+
+        setTimeout(()=>p.remove(),3000);
+    }
+}
+
+/* contador */
+const startDate=new Date("2025-11-15");
+
+function updateCounter(){
+const now=new Date();
+const diff=now-startDate;
+
+const days=Math.floor(diff/(1000*60*60*24));
+const hours=Math.floor(diff/(1000*60*60))%24;
+const minutes=Math.floor(diff/(1000*60))%60;
+const seconds=Math.floor(diff/1000)%60;
+
+document.getElementById("counter").innerHTML=
+`Juntos há <br><strong>${days} dias ${hours}h ${minutes}m ${seconds}s</strong> ❤️`;
+}
+
+setInterval(updateCounter,1000);
+updateCounter();
+
+</script>
+
+</body>
+  </html>
